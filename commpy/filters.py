@@ -149,7 +149,8 @@ def gaussianfilter(N, alpha, Ts, Fs):
 
     T_delta = 1/float(Fs)
     time_idx = ((np.arange(N)-N/2))*T_delta
-    h_gaussian = (np.sqrt(np.pi)/alpha)*np.exp(-((np.pi*time_idx/alpha)*(np.pi*time_idx/alpha)))
+    scaled_time = np.pi * (time_idx / Ts) / alpha
+    h_gaussian = (np.sqrt(np.pi) / alpha) * np.exp(-scaled_time ** 2)
 
     return time_idx, h_gaussian
 
