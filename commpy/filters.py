@@ -101,14 +101,13 @@ def rrcosfilter(N, alpha, Ts, Fs):
     sample_num = np.arange(N)
     h_rrc = np.zeros(N, dtype=float)
 
+    # Treat within-roundoff samples as the removable singularities.
+    near_one = 8 * np.finfo(float).eps
     for x in sample_num:
         t = (x-N/2)*T_delta
         if t == 0.0:
             h_rrc[x] = 1.0 - alpha + (4*alpha/np.pi)
-        elif alpha != 0 and t == Ts/(4*alpha):
-            h_rrc[x] = (alpha/np.sqrt(2))*(((1+2/np.pi)* \
-                    (np.sin(np.pi/(4*alpha)))) + ((1-2/np.pi)*(np.cos(np.pi/(4*alpha)))))
-        elif alpha != 0 and t == -Ts/(4*alpha):
+        elif abs(abs(4 * alpha * t / Ts) - 1) <= near_one:
             h_rrc[x] = (alpha/np.sqrt(2))*(((1+2/np.pi)* \
                     (np.sin(np.pi/(4*alpha)))) + ((1-2/np.pi)*(np.cos(np.pi/(4*alpha)))))
         else:
